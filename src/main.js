@@ -760,24 +760,8 @@ function showInquiryFailure() {
   );
 }
 
-function showInquiryActivation() {
-  const result = document.querySelector("#inquiry-result");
-  if (!result) return;
-  result.replaceChildren(
-    el("p", {
-      class: "form-success",
-      text: "FormSubmit just sent an activation email to aubreylindmark@gmail.com. Check Spam/Junk too, then click Activate Form in that email and send again.",
-    }),
-  );
-}
-
 function inquiryAccepted(data) {
   return data?.success === true || data?.success === "true";
-}
-
-function inquiryNeedsActivation(data) {
-  const failed = data?.success === false || data?.success === "false";
-  return failed && /activat/i.test(String(data?.message || ""));
 }
 
 function renderCallSlots() {
@@ -839,32 +823,29 @@ function setupForm() {
     sending = true;
     if (submit) submit.disabled = true;
     try {
-      const response = await fetch("https://formsubmit.co/ajax/aubreylindmark@gmail.com", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        referrerPolicy: "origin",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
+          access_key: "037707df-073a-4a23-a27b-7ab45f276c50",
+          subject: `Cockapoo Paws inquiry - ${puppy}`,
+          from_name: "Cockapoo Paws Website",
+          replyto: email,
           name,
           email,
           phone,
           puppy,
           "preferred call time": callTime,
           message,
-          _subject: `Cockapoo Paws inquiry - ${puppy}`,
-          _replyto: email,
-          _template: "table",
-          _captcha: "false",
-          _honey: form.querySelector("[name='_honey']")?.value || "",
+          botcheck: Boolean(form.querySelector("[name='_honey']")?.value),
         }),
       });
       const data = await response.json().catch(() => null);
-      if (inquiryAccepted(data)) {
+      if (response.ok && inquiryAccepted(data)) {
         showInquirySuccess();
-      } else if (inquiryNeedsActivation(data)) {
-        showInquiryActivation();
       } else {
         throw new Error("Inquiry was not accepted.");
       }
