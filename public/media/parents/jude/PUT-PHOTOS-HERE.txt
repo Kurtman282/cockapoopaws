@@ -1,0 +1,1 @@
+Jude's photos go in this folder. The first name in his photos list in src/data/litter.json is the large picture. Later names are the small pictures under it. See README.md.

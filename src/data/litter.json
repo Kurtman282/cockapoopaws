@@ -1,0 +1,198 @@
+{
+  "_help": "Read README.md before editing. photo and video are file names only, such as liv.jpg, and the files live in public/media/<the puppy's name>/. Gallery files live in public/media/litter/. The About us picture is familyPhoto, and that file lives in public/media/family/. Parent photos live in public/media/parents/. The first photo in a parent's photos list is the large picture. Leave a picture name as \"\" to keep the placeholder. status must be Available, Reserved, or Sold. contact.phones is the list of phone numbers. contact.email is the inquiry address. callSlots are the times shown for a quick call, and callTimezone names that clock, such as Mountain Standard Time (MST).",
+  "price": 6000,
+  "goHomeDate": "2027-02-14",
+  "goHomeLabel": "Valentine's Day",
+  "contact": {
+    "phones": [
+      "(405) 318-4907",
+      "(405) 416-4048"
+    ],
+    "email": "aubrey@lindmarkcompanies.com"
+  },
+  "familyPhoto": "lindmark-family.jpg",
+  "callTimezone": "Mountain Standard Time (MST)",
+  "callSlots": [
+    "Weekdays (Mon-Fri), 11 am - 2 pm MST",
+    "Saturday, 9-11 am MST",
+    "Saturday, 1-3 pm MST",
+    "Sunday, 1-3 pm MST"
+  ],
+  "parentsFeature": {
+    "folder": "parents",
+    "file": "lola-and-jude.jpg",
+    "alt": "Lola and Jude sitting together",
+    "caption": "Lola & Jude",
+    "photos": [
+      {
+        "file": "lola-and-jude.jpg",
+        "alt": "Lola and Jude sitting together",
+        "width": 945,
+        "height": 1358
+      }
+    ]
+  },
+  "parents": [
+    {
+      "id": "lola",
+      "name": "Lola",
+      "role": "Mom",
+      "weight": "20-25 lbs",
+      "heading": "Meet Lola",
+      "folder": "parents/lola",
+      "video": "lola-video.mp4",
+      "photos": [
+        { "file": "lola-2.jpg", "alt": "Lola, the puppies' mom" },
+        { "file": "lola.jpg", "alt": "Lola, the puppies' mom" }
+      ],
+      "paragraphs": [
+        "Lola is our sweet two-year-old girl with the most loving and nurturing personality. She has a natural motherly instinct and is always looking after our other dogs, making sure everyone is cared for. She is incredibly affectionate, loyal, and protective of those she loves. If given the opportunity, Lola would happily spend the entire day curled up in your lap, soaking up all the love and attention she can get.",
+        "Her gentle nature, caring heart, and devotion to her family are just a few of the qualities that make her so special. She is a wonderful mother and a truly cherished member of our family."
+      ]
+    },
+    {
+      "id": "jude",
+      "name": "Jude",
+      "role": "Dad",
+      "weight": "15-20 lbs",
+      "heading": "Meet Jude",
+      "folder": "parents/jude",
+      "videoFolder": "Jude",
+      "video": "jude-video.mp4",
+      "photos": [
+        { "file": "jude-2.jpg", "alt": "Jude, the puppies' dad" },
+        { "file": "jude.jpg", "alt": "Jude, the puppies' dad" },
+        { "file": "jude-3.jpg", "alt": "Jude, the puppies' dad" }
+      ],
+      "paragraphs": [
+        "Jude is our fun-loving boy who is truly a free spirit. His playful personality and quirky nature keep us laughing and entertained all day long. He has an endless love for playing ball and would happily spend hours chasing and retrieving it without ever getting tired of the game.",
+        "Jude approaches life with enthusiasm, curiosity, and a little bit of mischief. His silly antics and adventurous spirit bring so much happiness into our home. He has a personality unlike any other, and his ability to make every day a little more exciting is just one of the many reasons we adore him. He is a one-of-a-kind boy and a beloved member of our family."
+      ]
+    }
+  ],
+  "litterIntro": [
+    "Our Toy Cockapoo puppies feature a beautiful and uncommon combination of phantom and merle coat patterns, making each puppy truly one of a kind.",
+    "The phantom pattern features distinct, contrasting markings around the eyebrows, muzzle, chest, and legs, while the merle pattern creates a stunning marbled effect with varying shades of color throughout the coat.",
+    "Together, these unique patterns create exceptionally beautiful puppies, each with their own distinctive markings and individual charm."
+  ],
+  "puppies": [
+    {
+      "id": "Liv",
+      "name": "Liv",
+      "sex": "Girl",
+      "status": "Available",
+      "blurb": "Merle Parti — a mostly white coat with mottled, marbled patches of lighter and darker shades, giving each puppy a one-of-a-kind pattern.",
+      "photo": "liv.jpg",
+      "video": "liv-video.mp4"
+    },
+    {
+      "id": "Farrah",
+      "name": "Farrah",
+      "sex": "Girl",
+      "status": "Available",
+      "blurb": "Chocolate Phantom — a rich chocolate-brown coat with distinct warm tan markings on the face, chest, and legs.",
+      "photo": "farrah.jpg",
+      "video": "farrah-video.mp4"
+    },
+    {
+      "id": "Raife",
+      "name": "Raife",
+      "sex": "Boy",
+      "status": "Available",
+      "blurb": "Apricot & White Parti — a mostly white coat accented with warm apricot patches, giving each puppy a unique, eye-catching pattern.",
+      "photo": "raife-2.jpg",
+      "photos": ["raife-2.jpg"],
+      "video": "raife-video.mp4"
+    },
+    {
+      "id": "River",
+      "name": "River",
+      "sex": "Boy",
+      "status": "Available",
+      "blurb": "Apricot & White Parti — a mostly white coat accented with warm apricot patches, giving each puppy a unique, eye-catching pattern.",
+      "photo": "river.jpg",
+      "video": "river-video.mp4"
+    },
+    {
+      "id": "Rami",
+      "name": "Rami",
+      "sex": "Boy",
+      "status": "Available",
+      "blurb": "Merle Parti — a mostly white coat with mottled, marbled patches of lighter and darker shades, giving each puppy a one-of-a-kind pattern.",
+      "photo": "rami.jpg",
+      "video": "rami-video.mp4"
+    }
+  ],
+  "wholeLitter": {
+    "title": "The Whole Litter",
+    "photos": [
+      {
+        "file": "litter-basket-1.jpg",
+        "alt": "The whole litter snuggled together in a holiday basket"
+      },
+      {
+        "file": "litter-basket-2.jpg",
+        "alt": "The whole litter snuggled together in a holiday basket"
+      }
+    ]
+  },
+  "quietCuddles": {
+    "title": "Quiet Cuddles",
+    "folder": "gallery/quiet-cuddles",
+    "photos": [
+      {
+        "file": "quiet-cuddles-1.jpg",
+        "alt": "two puppies sleeping between pink and white blankets"
+      },
+      {
+        "file": "quiet-cuddles-2.jpg",
+        "alt": "two puppies curled up on a tan blanket"
+      },
+      {
+        "file": "quiet-cuddles-3.jpg",
+        "alt": "a puppy snuggled against mom Lola"
+      },
+      {
+        "file": "quiet-cuddles-4.jpg",
+        "alt": "a chocolate puppy and a black-and-white puppy sleeping together"
+      },
+      {
+        "file": "quiet-cuddles-6.jpg",
+        "alt": "a chocolate puppy nestled with mom Lola"
+      }
+    ]
+  },
+  "aDayInTheLife": {
+    "title": "A Day in the Life",
+    "folder": "gallery/a-day-in-the-life",
+    "videos": [
+      {
+        "file": "a-day-in-the-life.mp4",
+        "label": "A Day in the Life"
+      }
+    ]
+  },
+  "bestFace": {
+    "title": "Best Face",
+    "folder": "gallery/best-face",
+    "photos": [
+      {
+        "file": "best-face-2.jpg",
+        "alt": "a merle puppy curled up asleep in a gold-rimmed glass dish beside a red rose"
+      },
+      {
+        "file": "best-face-3.jpg",
+        "alt": "a white merle puppy napping against mom Lola"
+      },
+      {
+        "file": "best-face-5.jpg",
+        "alt": "a white-and-tan puppy sleeping on a grey bone-print blanket"
+      },
+      {
+        "file": "best-face-6.jpg",
+        "alt": "a blue merle puppy sleeping on a floral blanket"
+      }
+    ]
+  },
+  "gallery": []
+}

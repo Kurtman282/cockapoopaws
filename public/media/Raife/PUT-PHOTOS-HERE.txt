@@ -1,0 +1,3 @@
+Put Raife's photo and video in this folder.
+Then open src/data/litter.json and set photo and video to the file names.
+See README.md for the exact steps.
