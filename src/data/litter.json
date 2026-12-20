@@ -42,8 +42,14 @@
       "folder": "parents/lola",
       "video": "lola-video.mp4",
       "photos": [
-        { "file": "lola-2.jpg", "alt": "Lola, the puppies' mom" },
-        { "file": "lola.jpg", "alt": "Lola, the puppies' mom" }
+        {
+          "file": "lola-2.jpg",
+          "alt": "Lola, the puppies' mom"
+        },
+        {
+          "file": "lola.jpg",
+          "alt": "Lola, the puppies' mom"
+        }
       ],
       "paragraphs": [
         "Lola is our sweet two-year-old girl with the most loving and nurturing personality. She has a natural motherly instinct and is always looking after our other dogs, making sure everyone is cared for. She is incredibly affectionate, loyal, and protective of those she loves. If given the opportunity, Lola would happily spend the entire day curled up in your lap, soaking up all the love and attention she can get.",
@@ -60,9 +66,18 @@
       "videoFolder": "Jude",
       "video": "jude-video.mp4",
       "photos": [
-        { "file": "jude-2.jpg", "alt": "Jude, the puppies' dad" },
-        { "file": "jude.jpg", "alt": "Jude, the puppies' dad" },
-        { "file": "jude-3.jpg", "alt": "Jude, the puppies' dad" }
+        {
+          "file": "jude-2.jpg",
+          "alt": "Jude, the puppies' dad"
+        },
+        {
+          "file": "jude.jpg",
+          "alt": "Jude, the puppies' dad"
+        },
+        {
+          "file": "jude-3.jpg",
+          "alt": "Jude, the puppies' dad"
+        }
       ],
       "paragraphs": [
         "Jude is our fun-loving boy who is truly a free spirit. His playful personality and quirky nature keep us laughing and entertained all day long. He has an endless love for playing ball and would happily spend hours chasing and retrieving it without ever getting tired of the game.",
@@ -101,7 +116,9 @@
       "status": "Available",
       "blurb": "Apricot & White Parti — a mostly white coat accented with warm apricot patches.",
       "photo": "raife-2.jpg",
-      "photos": ["raife-2.jpg"],
+      "photos": [
+        "raife-2.jpg"
+      ],
       "video": "raife-video.mp4"
     },
     {
@@ -159,6 +176,10 @@
       {
         "file": "quiet-cuddles-6.jpg",
         "alt": "a chocolate puppy nestled with mom Lola"
+      },
+      {
+        "file": "quiet-cuddles-7.jpg",
+        "alt": "three puppies curled up asleep together on a plush grey blanket"
       }
     ]
   },
