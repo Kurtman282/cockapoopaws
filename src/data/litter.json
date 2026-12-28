@@ -98,7 +98,15 @@
       "status": "Available",
       "blurb": "Merle Parti — a mostly white coat with mottled, marbled patches of lighter and darker shades.",
       "photo": "liv.jpg",
-      "video": "liv-video.mp4"
+      "video": "liv-video.mp4",
+      "photos": [
+        "liv.jpg",
+        "liv-week-2.jpg"
+      ],
+      "photoLabels": [
+        "Week 1",
+        "Week 2"
+      ]
     },
     {
       "id": "Farrah",
@@ -107,7 +115,15 @@
       "status": "Available",
       "blurb": "Chocolate Phantom — a rich chocolate-brown coat with distinct warm tan markings on the face, chest, and legs.",
       "photo": "farrah.jpg",
-      "video": "farrah-video.mp4"
+      "video": "farrah-video.mp4",
+      "photos": [
+        "farrah.jpg",
+        "farrah-week-2.jpg"
+      ],
+      "photoLabels": [
+        "Week 1",
+        "Week 2"
+      ]
     },
     {
       "id": "Raife",
@@ -117,9 +133,14 @@
       "blurb": "Apricot & White Parti — a mostly white coat accented with warm apricot patches.",
       "photo": "raife-2.jpg",
       "photos": [
-        "raife-2.jpg"
+        "raife-2.jpg",
+        "raife-week-2.jpg"
       ],
-      "video": "raife-video.mp4"
+      "video": "raife-video.mp4",
+      "photoLabels": [
+        "Week 1",
+        "Week 2"
+      ]
     },
     {
       "id": "River",
@@ -128,7 +149,15 @@
       "status": "Available",
       "blurb": "Apricot & White Parti — a mostly white coat accented with warm apricot patches.",
       "photo": "river.jpg",
-      "video": "river-video.mp4"
+      "video": "river-video.mp4",
+      "photos": [
+        "river.jpg",
+        "river-week-2.jpg"
+      ],
+      "photoLabels": [
+        "Week 1",
+        "Week 2"
+      ]
     },
     {
       "id": "Rami",
@@ -137,7 +166,15 @@
       "status": "Available",
       "blurb": "Merle Parti — a mostly white coat with mottled, marbled patches of lighter and darker shades.",
       "photo": "rami.jpg",
-      "video": "rami-video.mp4"
+      "video": "rami-video.mp4",
+      "photos": [
+        "rami.jpg",
+        "rami-week-2.jpg"
+      ],
+      "photoLabels": [
+        "Week 1",
+        "Week 2"
+      ]
     }
   ],
   "wholeLitter": {
@@ -180,6 +217,10 @@
       {
         "file": "quiet-cuddles-7.jpg",
         "alt": "three puppies curled up asleep together on a plush grey blanket"
+      },
+      {
+        "file": "quiet-cuddles-8.jpg",
+        "alt": "two puppies curled up asleep together on a dark blanket"
       }
     ]
   },
@@ -189,6 +230,10 @@
     "videos": [
       {
         "file": "a-day-in-the-life.mp4",
+        "label": "A Day in the Life"
+      },
+      {
+        "file": "a-day-in-the-life-2.mp4",
         "label": "A Day in the Life"
       }
     ]
@@ -212,6 +257,10 @@
       {
         "file": "best-face-6.jpg",
         "alt": "a blue merle puppy sleeping on a floral blanket"
+      },
+      {
+        "file": "best-face-7.jpg",
+        "alt": "a black, brown, and white puppy sleeping on its back in a pink patterned blanket"
       }
     ]
   },

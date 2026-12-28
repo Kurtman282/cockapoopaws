@@ -202,19 +202,33 @@ function renderPuppies(puppies) {
     const [, , face] = coatColors(puppy.id);
     const photoFiles =
       Array.isArray(puppy.photos) && puppy.photos.length ? puppy.photos : [puppy.photo];
+    const photoLabels = Array.isArray(puppy.photoLabels) ? puppy.photoLabels : [];
+    const puppyPhotos = photoFiles
+      .map((file, index) => ({
+        src: mediaUrl(puppy.id, file),
+        alt: `${name}, a cockapoo puppy`,
+        label: String(photoLabels[index] || "").trim(),
+      }))
+      .filter((photo) => photo.src);
+    const photoCarousel = puppyPhotos.length
+      ? mediaCarousel({
+          photos: puppyPhotos,
+          name,
+          startIndex: puppyPhotos.length - 1,
+          variant: "puppy",
+        })
+      : photoFrame({
+          folder: puppy.id,
+          file: "",
+          label: `${name}, a cockapoo puppy`,
+          tint: face,
+          sketchId: puppy.id,
+        });
     const card = el("article", {
       class: "puppy",
       attrs: { id: `puppy-${puppy.id}` },
       children: [
-        ...photoFiles.map((file) =>
-          photoFrame({
-            folder: puppy.id,
-            file,
-            label: `${name}, a cockapoo puppy`,
-            tint: face,
-            sketchId: puppy.id,
-          }),
-        ),
+        photoCarousel,
         videoFrame({
           folder: puppy.id,
           file: puppy.video,
@@ -446,6 +460,175 @@ function renderFamilyPhoto() {
   slot.replaceChildren(image);
 }
 
+function mediaCarousel({ photos, name, startIndex = 0, variant = "gallery" }) {
+  const root = el("div", {
+    class: `media-carousel media-carousel-${variant}`,
+    attrs: {
+      role: "region",
+      "aria-roledescription": "carousel",
+      "aria-label": `${name} photos`,
+    },
+  });
+  if (!photos.length) return root;
+
+  let index = Math.min(Math.max(startIndex, 0), photos.length - 1);
+  const stage = el("div", { class: "media-carousel-stage" });
+  const viewport = el("div", { class: "media-carousel-viewport" });
+  const image = el("img", {
+    attrs: { alt: photos[index].alt || name, decoding: "async", draggable: "false" },
+  });
+  const video = el("video", {
+    attrs: { controls: true, playsinline: true, muted: true, preload: "metadata" },
+  });
+  video.muted = true;
+  video.hidden = true;
+  const caption = el("p", { class: "media-carousel-caption" });
+  const status = el("p", {
+    class: "media-carousel-status",
+    attrs: { "aria-live": "polite" },
+  });
+  viewport.append(image, video);
+  stage.append(viewport);
+
+  const prev = el("button", {
+    class: "media-carousel-nav media-carousel-prev",
+    text: "‹",
+    attrs: { type: "button", "aria-label": `Previous ${name} photo` },
+  });
+  const next = el("button", {
+    class: "media-carousel-nav media-carousel-next",
+    text: "›",
+    attrs: { type: "button", "aria-label": `Next ${name} photo` },
+  });
+  if (photos.length > 1) stage.append(prev, next);
+
+  const dots = el("div", { class: "media-carousel-dots", attrs: { role: "tablist", "aria-label": `${name} photo choices` } });
+  const thumbs = el("div", { class: "media-carousel-thumbs" });
+
+  const show = (nextIndex) => {
+    index = (nextIndex + photos.length) % photos.length;
+    const photo = photos[index];
+    if (!video.paused) video.pause();
+    if (photo.kind === "video") {
+      image.hidden = true;
+      video.hidden = false;
+      if (video.getAttribute("src") !== photo.src) video.src = photo.src;
+      video.muted = true;
+      video.setAttribute("aria-label", photo.alt || `${name} video`);
+    } else {
+      video.hidden = true;
+      video.removeAttribute("src");
+      image.hidden = false;
+      image.src = photo.src;
+      image.alt = photo.alt || name;
+    }
+    const label = photo.label || "";
+    caption.textContent = label;
+    caption.hidden = !label;
+    status.textContent = `${label ? `${label}, ` : ""}photo ${index + 1} of ${photos.length}`;
+    dots.querySelectorAll("button").forEach((button, buttonIndex) => {
+      const selected = buttonIndex === index;
+      button.classList.toggle("is-selected", selected);
+      button.setAttribute("aria-selected", String(selected));
+    });
+    thumbs.querySelectorAll("button").forEach((button, buttonIndex) => {
+      const selected = buttonIndex === index;
+      button.classList.toggle("is-selected", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+  };
+
+  if (photos.length > 1) {
+    photos.forEach((photo, photoIndex) => {
+      const dot = el("button", {
+        class: "media-carousel-dot",
+        attrs: {
+          type: "button",
+          role: "tab",
+          "aria-label": photo.label ? `Show ${photo.label}` : `Show photo ${photoIndex + 1} of ${name}`,
+          "aria-selected": "false",
+        },
+      });
+      dot.addEventListener("click", () => show(photoIndex));
+      dots.append(dot);
+
+      const thumbLabel = photo.label || `photo ${photoIndex + 1}`;
+      const thumb = el("button", {
+        class: "media-carousel-thumb",
+        attrs: {
+          type: "button",
+          "aria-pressed": "false",
+          "aria-label": `Show ${thumbLabel} of ${name}`,
+        },
+        children: [
+          photo.kind === "video"
+            ? el("video", {
+                attrs: {
+                  src: photo.src,
+                  muted: true,
+                  playsinline: true,
+                  preload: "metadata",
+                  "aria-hidden": "true",
+                },
+              })
+            : el("img", {
+                attrs: { src: photo.src, alt: "", loading: "lazy", decoding: "async", draggable: "false" },
+              }),
+        ],
+      });
+      thumb.addEventListener("click", () => show(photoIndex));
+      thumbs.append(thumb);
+    });
+    prev.addEventListener("click", () => show(index - 1));
+    next.addEventListener("click", () => show(index + 1));
+  }
+
+  let startX = 0;
+  let startY = 0;
+  let tracking = false;
+  viewport.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (photos[index]?.kind === "video") {
+      const rect = viewport.getBoundingClientRect();
+      if (event.clientY > rect.bottom - 56) return;
+    }
+    tracking = true;
+    startX = event.clientX;
+    startY = event.clientY;
+  });
+  viewport.addEventListener("pointerup", (event) => {
+    if (!tracking || photos.length < 2) {
+      tracking = false;
+      return;
+    }
+    tracking = false;
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    show(dx < 0 ? index + 1 : index - 1);
+  });
+  viewport.addEventListener("pointercancel", () => {
+    tracking = false;
+  });
+
+  root.tabIndex = 0;
+  root.addEventListener("keydown", (event) => {
+    if (photos.length < 2) return;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      show(index - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      show(index + 1);
+    }
+  });
+
+  root.append(stage, caption, status);
+  if (photos.length > 1) root.append(dots, thumbs);
+  show(index);
+  return root;
+}
+
 function renderAlbum({ titleId, photosId, group, folder, fallbackTitle, fallbackAlt }) {
   const title = document.querySelector(titleId);
   const photos = document.querySelector(photosId);
@@ -453,16 +636,23 @@ function renderAlbum({ titleId, photosId, group, folder, fallbackTitle, fallback
   if (!photos) return;
   const mediaFolder = String(group?.folder || folder);
   const items = Array.isArray(group?.photos) ? group.photos : [];
+  const albumPhotos = items
+    .map((photo) => ({
+      src: mediaUrl(mediaFolder, photo?.file),
+      alt: String(photo?.alt || fallbackAlt).trim(),
+      label: "",
+    }))
+    .filter((photo) => photo.src);
   photos.replaceChildren();
-  for (const photo of items) {
-    const src = mediaUrl(mediaFolder, photo?.file);
-    if (!src) continue;
-    const alt = String(photo?.alt || fallbackAlt).trim();
-    const image = el("img", {
-      attrs: { src, alt, loading: "lazy", decoding: "async" },
-    });
-    photos.append(el("figure", { children: [image] }));
-  }
+  if (!albumPhotos.length) return;
+  photos.append(
+    mediaCarousel({
+      photos: albumPhotos,
+      name: String(group?.title || fallbackTitle).trim() || fallbackTitle,
+      startIndex: 0,
+      variant: "gallery",
+    }),
+  );
 }
 
 function renderWholeLitter(group) {
@@ -505,11 +695,28 @@ function renderDayInTheLife(group) {
   if (!box) return;
   const folder = String(group?.folder || "gallery/a-day-in-the-life");
   const items = Array.isArray(group?.videos) ? group.videos : [];
+  const videos = items
+    .map((item, itemIndex) => ({
+      src: mediaUrl(folder, item?.file),
+      alt: String(item?.label || "A Day in the Life").trim() || "A Day in the Life",
+      label: items.length > 1 ? `Video ${itemIndex + 1}` : "",
+      kind: "video",
+    }))
+    .filter((item) => item.src);
   box.replaceChildren();
-  for (const item of items) {
-    const label = String(item?.label || "A Day in the Life").trim() || "A Day in the Life";
-    box.append(videoFrame({ folder, file: item?.file, label }));
+  if (!videos.length) return;
+  if (videos.length === 1) {
+    box.append(videoFrame({ folder, file: items[0]?.file, label: videos[0].alt }));
+    return;
   }
+  box.append(
+    mediaCarousel({
+      photos: videos,
+      name: String(group?.title || "A Day in the Life").trim() || "A Day in the Life",
+      startIndex: 0,
+      variant: "gallery",
+    }),
+  );
 }
 
 function renderGallery(items) {
