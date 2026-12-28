@@ -224,6 +224,17 @@ function renderPuppies(puppies) {
           tint: face,
           sketchId: puppy.id,
         });
+    const reserved = String(puppy.status || "").trim().toLowerCase() === "reserved";
+    if (reserved) {
+      const stage = photoCarousel.querySelector(".media-carousel-stage") || photoCarousel;
+      stage.append(
+        el("span", {
+          class: "reserved-badge",
+          text: "Reserved",
+          attrs: { "aria-label": name + " is reserved" },
+        }),
+      );
+    }
     const card = el("article", {
       class: "puppy",
       attrs: { id: `puppy-${puppy.id}` },
@@ -259,7 +270,8 @@ function renderPuppies(puppies) {
     });
     card.querySelector(".ask").addEventListener("click", () => {
       const select = document.querySelector("#puppy");
-      if (select) select.value = String(puppy.id);
+      const option = select ? [...select.options].find((item) => item.value === String(puppy.id)) : null;
+      if (select) select.value = option && !option.disabled ? String(puppy.id) : "";
     });
     grid.append(card);
   }
@@ -905,14 +917,17 @@ function fillPuppySelect(puppies) {
   const current = select.value;
   select.replaceChildren(el("option", { text: "Not sure yet", attrs: { value: "" } }));
   for (const puppy of puppies) {
+    const state = String(puppy.status || "").trim().toLowerCase();
+    const label = String(puppy.name || puppy.id);
+    const taken = state === "reserved" || state === "sold";
     select.append(
       el("option", {
-        text: String(puppy.name || puppy.id),
-        attrs: { value: String(puppy.id) },
+        text: state === "reserved" ? label + " (Reserved)" : state === "sold" ? label + " (Sold)" : label,
+        attrs: { value: String(puppy.id), disabled: taken },
       }),
     );
   }
-  if ([...select.options].some((option) => option.value === current)) select.value = current;
+  if ([...select.options].some((option) => option.value === current && !option.disabled)) select.value = current;
 }
 
 function puppyLabel(id) {

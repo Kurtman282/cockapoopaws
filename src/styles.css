@@ -1695,3 +1695,27 @@ textarea {
   width: min(100%, 22rem);
   margin-inline: 0;
 }
+
+/* Reserved badge: an HTML/CSS overlay on the puppy photo, never baked into the image. */
+.reserved-badge {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.95rem 0.36rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(rgba(255, 253, 248, 0.95), rgba(255, 253, 248, 0.95)) padding-box,
+    var(--rainbow) border-box;
+  color: #8d3058;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  box-shadow: 0 6px 16px rgba(23, 50, 60, 0.18);
+  pointer-events: none;
+}
